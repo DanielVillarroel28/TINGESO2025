@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: firstapp-deployment
+  labels:
+    app: firstapp-deployment
+spec:
+  selector:
+    matchLabels:
+      app: firstapp-deployment
+  replicas: 3
+  template:
+    metadata:
+      labels:
+        app: firstapp-deployment
+    spec:
+      containers:
+      - name: firstapp-deployment
+        image: mtisw/first-app:latest
+        ports:
+        - containerPort: 8005

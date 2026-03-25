@@ -1,0 +1,73 @@
+- Kubernetes
+  https://kubernetes.io/
+
+- Deployment
+  https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+
+- Services
+  https://kubernetes.io/docs/concepts/services-networking/service/
+
+- Pods
+  https://kubernetes.io/docs/concepts/workloads/pods/
+
+- Minikube
+  https://minikube.sigs.k8s.io/docs/
+
+- Minikube Drivers
+  https://minikube.sigs.k8s.io/docs/drivers/
+
+- Command line tool (kubectl)
+  https://kubernetes.io/docs/reference/kubectl/
+
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+minikube version
+
+minikube ip 
+minikube start --driver=hyperv 
+minikube status
+
+
+kubectl get deployments
+kubectl get services
+kubectl get pods
+kubectl get pods -o wide
+kubectl get namespaces
+
+kubectl version
+
+docker build -t mtisw/first-app:latest .
+docker run -d -p 8001:8005 mtisw/first-app
+docker login
+docker push mtisw/first-app:latest
+
+kubectl apply -f firstapp-deployment.yml
+kubectl apply -f firstapp-service.yml
+
+kubectl delete deployment firstapp-deployment
+kubectl delete service firstapp-service
+
+
+minikube dashboard
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+** Para acceder al microservicio desde el web broswer, se debe usar la IP de minikube (minikube ip) y el puerto del servicio (kubectl get services)
+
+http://172.31.44.134:30580/tablas/5
+
+172.31.44.134 es el IP de minikube. Se obtiene con "minikube ip"
+30580 es el puerto del Servicio (NodePort)
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+Sugerencias:
+- Correr minkube desde una ruta no muy larga.
+- Tener la menor cantidad de aplicaciones corriendo para usar Minikube. 
+
++++++++++++++++++++++++++++++++++++++
+** minikube service firstapp-service (esto para el caso cuando se inicia Minikube en Docker).
+
+
+

@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: book-service
+  cloud:
+    config:
+      enabled: true
+      uri: http://localhost:8081
+  datasource:
+    # Agregué createDatabaseIfNotExist=true al inicio de los parámetros
+    url: jdbc:mysql://localhost:3306/bdmicros?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: Chile&2022
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.MySQL8Dialect # <--- IMPORTANTE: Define el dialecto
+    hibernate:
+      ddl-auto: update
+    show-sql: true # Opcional: Para ver las consultas en consola
